@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: member-service
-          image: ghcr.io/medamine-2003/member-service:d23b1336f5e003a27e35d89738d3099f9ba84dfc
+          image: ghcr.io/medamine-2003/member-service:472554a87c3c84c9bc6230ca856ee4c172a45f1e
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
