@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library CRM</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #ffffff;
+      color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 2px solid #000000;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .subtitle {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+    section {
+      border: 1px solid #000000;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .grid section {
+      margin-bottom: 0;
+    }
+    form {
+      display: grid;
+      gap: 10px;
+    }
+    label {
+      display: grid;
+      gap: 4px;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #000000;
+      background: #ffffff;
+      color: #000000;
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 0;
+    }
+    input:focus, select:focus {
+      outline: 2px solid #000000;
+      outline-offset: 1px;
+    }
+    button {
+      padding: 8px 14px;
+      border: 1px solid #000000;
+      background: #000000;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 0;
+    }
+    button:hover {
+      background: #ffffff;
+      color: #000000;
+    }
+    button.secondary {
+      background: #ffffff;
+      color: #000000;
+    }
+    button.secondary:hover {
+      background: #000000;
+      color: #ffffff;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .section-header h2 {
+      margin: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #000000;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      word-break: break-all;
+    }
+    #status-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 48px;
+      margin: 0;
+    }
+    .empty {
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Library CRM</h1>
+      <span class="subtitle">FastAPI / Dapr / Kubernetes</span>
+    </header>
+
+    <section aria-live="polite">
+      <div class="section-header">
+        <h2>Status</h2>
+        <button type="button" class="secondary" id="clear-status-btn">Clear</button>
+      </div>
+      <pre id="status-box">Ready.</pre>
+    </section>
+
+    <div class="grid">
+      <section>
+        <h2>Create Member</h2>
+        <form id="member-form">
+          <label>
+            Name
+            <input type="text" id="member-name" placeholder="Ada Lovelace" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="member-email" placeholder="ada@library.org" required />
+          </label>
+          <label>
+            Membership Tier
+            <select id="member-tier">
+              <option value="standard">standard</option>
+              <option value="gold">gold</option>
+              <option value="student">student</option>
+            </select>
+          </label>
+          <button type="submit">Create Member</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Borrow Book</h2>
+        <form id="loan-form">
+          <label>
+            Member ID
+            <input type="text" id="loan-member-id" placeholder="UUID from Members table" required />
+          </label>
+          <label>
+            Book ISBN
+            <input type="text" id="loan-isbn" placeholder="978-0132350884" required />
+          </label>
+          <label>
+            Book Title
+            <input type="text" id="loan-title" placeholder="Clean Code" required />
+          </label>
+          <button type="submit">Create Loan</button>
+        </form>
+      </section>
+    </div>
+
+    <section>
+      <h2>Loan Actions</h2>
+      <div class="actions">
+        <input
+          type="text"
+          id="action-loan-id"
+          placeholder="Loan ID"
+          style="flex: 1 1 280px;"
+        />
+        <button type="button" id="return-loan-btn">Return Book</button>
+        <button type="button" class="secondary" id="overdue-loan-btn">Flag Overdue</button>
+      </div>
+      <div style="margin-top: 14px; overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Loan ID</th>
+              <th>Member ID</th>
+              <th>Book</th>
+              <th>Status</th>
+              <th>Due Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="loans-tbody">
+            <tr><td colspan="6" class="empty">No loans created in this session yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>Members</h2>
+        <button type="button" class="secondary" id="refresh-members-btn">Refresh</button>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Tier</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="members-tbody">
+            <tr><td colspan="5" class="empty">Loading members...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const statusBox = document.getElementById("status-box");
+    const membersTbody = document.getElementById("members-tbody");
+    const loansTbody = document.getElementById("loans-tbody");
+    const loanMemberInput = document.getElementById("loan-member-id");
+    const actionLoanInput = document.getElementById("action-loan-id");
+
+    const sessionLoans = new Map();
+
+    function setStatus(label, payload) {
+      const ts = new Date().toISOString();
+      const body = typeof payload === "string" ? payload : JSON.stringify(payload, null, 2);
+      statusBox.textContent = `[${ts}] ${label}\n${body}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function apiRequest(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options,
+      });
+      const text = await res.text();
+      let data;
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        data = text;
+      }
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}: ${typeof data === "string" ? data : JSON.stringify(data)}`);
+      }
+      return data;
+    }
+
+    function renderLoans() {
+      const items = Array.from(sessionLoans.values());
+      if (items.length === 0) {
+        loansTbody.innerHTML = '<tr><td colspan="6" class="empty">No loans created in this session yet.</td></tr>';
+        return;
+      }
+      loansTbody.innerHTML = items.map((loan) => `
+        <tr>
+          <td class="mono">${escapeHtml(loan.id)}</td>
+          <td class="mono">${escapeHtml(loan.member_id)}</td>
+          <td>${escapeHtml(loan.book_title)} <span class="mono">(${escapeHtml(loan.book_isbn)})</span></td>
+          <td class="mono">${escapeHtml(loan.status)}</td>
+          <td class="mono">${escapeHtml(loan.due_date)}</td>
+          <td>
+            <div class="actions">
+              <button type="button" onclick="returnLoan('${escapeHtml(loan.id)}')">Return</button>
+              <button type="button" class="secondary" onclick="flagOverdue('${escapeHtml(loan.id)}')">Flag Overdue</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function loadMembers() {
+      try {
+        const members = await apiRequest("/members");
+        if (!Array.isArray(members) || members.length === 0) {
+          membersTbody.innerHTML = '<tr><td colspan="5" class="empty">No members found.</td></tr>';
+          return;
+        }
+        membersTbody.innerHTML = members.map((m) => `
+          <tr>
+            <td class="mono">${escapeHtml(m.id)}</td>
+            <td>${escapeHtml(m.name)}</td>
+            <td>${escapeHtml(m.email)}</td>
+            <td class="mono">${escapeHtml(m.membership_tier)}</td>
+            <td>
+              <button type="button" class="secondary" onclick="selectMember('${escapeHtml(m.id)}')">Use ID</button>
+            </td>
+          </tr>
+        `).join("");
+      } catch (err) {
+        membersTbody.innerHTML = '<tr><td colspan="5" class="empty">Failed to load members.</td></tr>';
+        setStatus("GET /members failed", err.message);
+      }
+    }
+
+    window.selectMember = function (id) {
+      loanMemberInput.value = id;
+      setStatus("Selected member", `member_id=${id}`);
+    };
+
+    window.returnLoan = async function (loanId) {
+      const id = (loanId || actionLoanInput.value).trim();
+      if (!id) {
+        setStatus("Validation error", "Loan ID is required.");
+        return;
+      }
+      try {
+        const updated = await apiRequest(`/loans/${encodeURIComponent(id)}/return`, { method: "POST" });
+        sessionLoans.set(updated.id, updated);
+        actionLoanInput.value = updated.id;
+        renderLoans();
+        setStatus(`POST /loans/${id}/return succeeded`, updated);
+      } catch (err) {
+        setStatus(`POST /loans/${id}/return failed`, err.message);
+      }
+    };
+
+    window.flagOverdue = async function (loanId) {
+      const id = (loanId || actionLoanInput.value).trim();
+      if (!id) {
+        setStatus("Validation error", "Loan ID is required.");
+        return;
+      }
+      try {
+        const updated = await apiRequest(`/loans/${encodeURIComponent(id)}/flag-overdue`, { method: "POST" });
+        sessionLoans.set(updated.id, updated);
+        actionLoanInput.value = updated.id;
+        renderLoans();
+        setStatus(`POST /loans/${id}/flag-overdue succeeded (item.overdue published)`, updated);
+      } catch (err) {
+        setStatus(`POST /loans/${id}/flag-overdue failed`, err.message);
+      }
+    };
+
+    document.getElementById("member-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("member-name").value.trim(),
+        email: document.getElementById("member-email").value.trim(),
+        membership_tier: document.getElementById("member-tier").value,
+      };
+      try {
+        const created = await apiRequest("/members", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        loanMemberInput.value = created.id;
+        e.target.reset();
+        setStatus("POST /members succeeded", created);
+        await loadMembers();
+      } catch (err) {
+        setStatus("POST /members failed", err.message);
+      }
+    });
+
+    document.getElementById("loan-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        member_id: loanMemberInput.value.trim(),
+        book_isbn: document.getElementById("loan-isbn").value.trim(),
+        book_title: document.getElementById("loan-title").value.trim(),
+      };
+      try {
+        const created = await apiRequest("/loans", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        sessionLoans.set(created.id, created);
+        actionLoanInput.value = created.id;
+        renderLoans();
+        document.getElementById("loan-isbn").value = "";
+        document.getElementById("loan-title").value = "";
+        setStatus("POST /loans succeeded", created);
+      } catch (err) {
+        setStatus("POST /loans failed", err.message);
+      }
+    });
+
+    document.getElementById("return-loan-btn").addEventListener("click", () => window.returnLoan());
+    document.getElementById("overdue-loan-btn").addEventListener("click", () => window.flagOverdue());
+    document.getElementById("refresh-members-btn").addEventListener("click", loadMembers);
+    document.getElementById("clear-status-btn").addEventListener("click", () => {
+      statusBox.textContent = "Ready.";
+    });
+
+    loadMembers();
+  </script>
+</body>
+</html>
