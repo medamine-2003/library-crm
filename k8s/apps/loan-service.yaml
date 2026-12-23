@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: loan-service
-          image: ghcr.io/medamine-2003/loan-service:latest
+          image: ghcr.io/medamine-2003/loan-service:d23b1336f5e003a27e35d89738d3099f9ba84dfc
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
