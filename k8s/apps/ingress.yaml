@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: library-crm-ingress
+  namespace: library-crm
+  labels:
+    app.kubernetes.io/part-of: library-crm
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /members
+            pathType: Prefix
+            backend:
+              service:
+                name: member-service
+                port:
+                  number: 8000
+          - path: /loans
+            pathType: Prefix
+            backend:
+              service:
+                name: loan-service
+                port:
+                  number: 8000
+          - path: /notifications
+            pathType: Prefix
+            backend:
+              service:
+                name: notification-service
+                port:
+                  number: 8000
