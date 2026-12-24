@@ -79,6 +79,38 @@ kubectl get secret -n monitoring monitoring-grafana -o jsonpath="{.data.admin-pa
 kubectl port-forward -n monitoring svc/monitoring-grafana 3000:80
 ```
 
+### UI / Frontend
+
+![Tableau de bord KPI, formulaires Add Member et Borrow Book](docs/images/CRM-add-member-add-loan.png)
+*Tableau de bord KPI, formulaires d'ajout de membre et d'emprunt de livre.*
+
+![Annuaire des membres et table des emprunts](docs/images/CRM-members.png)
+*Annuaire des membres et table des emprunts.*
+
+### Vérification (Cluster & Dapr)
+
+![État des pods library-crm et du plan de contrôle Dapr](docs/images/k3s-dapr.png)
+*`kubectl get pods -n library-crm` et `dapr status -k`.*
+
+![Alerte OVERDUE ALERT dans notification-service](docs/images/overdue-alert.png)
+*Log `OVERDUE ALERT` reçu via Dapr Pub/Sub dans `notification-service`.*
+
+### CI/CD (GitHub Actions)
+
+![Pipeline GitHub Actions au vert](docs/images/actions.png)
+*Pipeline GitHub Actions au vert : tests unitaires, 4 jobs parallèles build/scan/push et mise à jour des manifestes.*
+
+### Observabilité (Prometheus & Grafana)
+
+![Utilisation et quota CPU Grafana](docs/images/dashboard-cpu_2.png)
+*Utilisation et quota CPU (`library-crm`).*
+
+![Utilisation et quota mémoire Grafana](docs/images/dashboard-memory_2.png)
+*Utilisation et quota mémoire (`library-crm`).*
+
+![Bande passante et paquets réseau Grafana](docs/images/dashboard-network_2.png)
+*Bande passante et paquets réseau (`library-crm`).*
+
 ## Résultats observés
 
 - **Cluster** : `frontend` et `redis` en `1/1 Running` ; les 3 services FastAPI en `2/2 Running` avec le sidecar `daprd`.
@@ -168,6 +200,38 @@ kubectl logs -n library-crm -l app=notification-service -c notification-service 
 kubectl get secret -n monitoring monitoring-grafana -o jsonpath="{.data.admin-password}" | base64 --decode; echo
 kubectl port-forward -n monitoring svc/monitoring-grafana 3000:80
 ```
+
+### UI / Frontend
+
+![Dashboard KPIs, Add Member and Borrow Book forms](docs/images/CRM-add-member-add-loan.png)
+*Dashboard KPIs, Add Member & Borrow Book forms.*
+
+![Members directory and Loans table](docs/images/CRM-members.png)
+*Members directory & Loans table.*
+
+### Verification (Cluster & Dapr)
+
+![k3s library-crm pods and Dapr control plane status](docs/images/k3s-dapr.png)
+*`kubectl get pods -n library-crm` and `dapr status -k`.*
+
+![Dapr Pub/Sub OVERDUE ALERT log in notification-service](docs/images/overdue-alert.png)
+*Dapr Pub/Sub `OVERDUE ALERT` log in `notification-service`.*
+
+### CI/CD (GitHub Actions)
+
+![GitHub Actions green pipeline](docs/images/actions.png)
+*GitHub Actions green pipeline: unit tests, 4 parallel build/scan/push jobs, manifest update.*
+
+### Observability (Prometheus & Grafana)
+
+![Grafana CPU Usage and Quota](docs/images/dashboard-cpu_2.png)
+*CPU Usage & Quota (`library-crm`).*
+
+![Grafana Memory Usage and Quota](docs/images/dashboard-memory_2.png)
+*Memory Usage & Quota (`library-crm`).*
+
+![Grafana Network Bandwidth and Packets](docs/images/dashboard-network_2.png)
+*Network Bandwidth & Packets (`library-crm`).*
 
 ## Observed Results
 
