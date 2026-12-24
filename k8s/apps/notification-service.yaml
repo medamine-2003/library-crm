@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: notification-service
-          image: ghcr.io/medamine-2003/notification-service:472554a87c3c84c9bc6230ca856ee4c172a45f1e
+          image: ghcr.io/medamine-2003/notification-service:673683805d54664f07744633175f3ae42acfedc7
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
