@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/medamine-2003/frontend:673683805d54664f07744633175f3ae42acfedc7
+          image: ghcr.io/medamine-2003/frontend:202c986197d213fe0d62fa40d21f183b235de623
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
